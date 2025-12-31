@@ -1,59 +1,65 @@
-# EmsiApp
+# Product Catalog Management
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+A modern, full-stack application for managing product inventories, built with **Angular 19** and **Spring Boot**.
 
-## Development server
+## 🌟 Features
 
-To start a local development server, run:
+- **Premium UI**: Uses a custom "Glassmorphism" design system with elegant gradients and blur effects.
+- **Dashboard**: A clean landing page with quick access to management tools.
+- **Product Management**:
+  - View all products with their active status, stock level, and price.
+  - Dynamically toggle product visibility ("In Catalog" vs "Hidden").
+  - Visual badges for stock levels (Low, Medium, High) and Featured status.
+  - Delete products with confirmation dialogs.
+- **Responsive**: Fully responsive layout using CSS Grid and Flexbox.
 
-```bash
-ng serve
-```
+## 📸 Screenshots
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Home Page
+The application welcomes you with a clean, centered dashboard.
+![Home Page](screenshots/home.png)
 
-## Code scaffolding
+### Product Dashboard
+Overview of your inventory stats.
+![Dashboard Stats](screenshots/dashboard.png)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Product List
+Manage your items with an intuitive card-based grid.
+![Products List](screenshots/products_list.png)
 
-```bash
-ng generate component component-name
-```
+### Delete Confirmation
+Safe deletion with user confirmation.
+![Delete Confirmation](screenshots/delete_confirm.png)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🛠 Tech Stack
 
-```bash
-ng generate --help
-```
+- **Frontend**: Angular 19, Bootstrap 5, Bootstrap Icons
+- **Backend**: Spring Boot (Java), Spring Data JPA
+- **Styling**: Custom CSS variables, Glassmorphism design system
 
-## Building
+## 🚀 Getting Started
 
-To build the project run:
+### Prerequisites
+- Node.js & npm
+- JDK 17+
+- Maven
 
-```bash
-ng build
-```
+### Installation
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/emsi-app.git
+   ```
 
-## Running unit tests
+2. **Frontend Setup**
+   ```bash
+   cd emsi-app
+   npm install
+   ng serve
+   ```
+   Navigate to `http://localhost:4200/`.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+3. **Backend Setup**
+   - Import the backend project into your IDE (IntelliJ/Eclipse).
+   - Update `application.properties` with your database credentials.
+   - Run the Spring Boot application.

@@ -1,0 +1,105 @@
+<div class="container">
+  <div class="page-header">
+    <h1 class="header-title">Product Catalog</h1>
+    <p class="header-subtitle">Discover and manage your premium collection</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="glass-card stat-card">
+      <div class="stat-icon purple">
+        <i class="bi bi-box-seam"></i>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value">{{ products.length }}</div>
+        <div class="stat-label">Total Products</div>
+      </div>
+    </div>
+    <div class="glass-card stat-card">
+      <div class="stat-icon green">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value">{{ getSelectedCount() }}</div>
+        <div class="stat-label">Active Products</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3 text-muted">Loading your products...</p>
+  </div>
+
+  <!-- Products Grid -->
+  <div *ngIf="!loading && products && products.length > 0" class="products-grid">
+    <div *ngFor="let p of products" class="product-card-wrapper">
+      <div class="glass-card h-100">
+        <div *ngIf="p.selected" class="featured-badge">
+          <i class="bi bi-star-fill"></i> Featured
+        </div>
+
+        <div class="product-card-header">
+          <div class="product-id-badge">#{{ p.id }}</div>
+          <div class="product-card-icon">
+            <i class="bi bi-laptop"></i> <!-- Default icon, or dynamic if available -->
+          </div>
+          <h3 class="product-card-title">{{ p.name }}</h3>
+        </div>
+
+        <div class="product-body">
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-tag-fill"></i> Price</span>
+            <span class="info-value price-tag">{{ p.price | currency:'USD':'symbol':'1.2-2' }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label"><i class="bi bi-box"></i> Stock</span>
+            <span class="badge-pill" [ngClass]="getQuantityClass(p.quantity)">
+              {{ p.quantity }} units
+            </span>
+          </div>
+
+          <!-- Toggle -->
+          <div class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3">
+            <span class="fw-bold text-dark">Status</span>
+            <div class="form-check form-switch m-0">
+              <input class="form-check-input" type="checkbox" [checked]="p.selected" (click)="toggleSelected(p)">
+            </div>
+          </div>
+
+          <div class="text-center my-3">
+            <span class="badge-pill" [ngClass]="p.selected ? 'badge-success-soft' : 'badge-danger-soft'">
+              <i class="bi" [ngClass]="p.selected ? 'bi-check-circle' : 'bi-slash-circle'"></i>
+              {{ p.selected ? 'In Catalog' : 'Hidden' }}
+            </span>
+          </div>
+
+          <div class="d-flex gap-2 mt-auto">
+            <button class="btn btn-primary-gradient flex-grow-1 justify-content-center">
+              <i class="bi bi-pencil-fill"></i> Edit
+            </button>
+            <button class="btn btn-danger-soft justify-content-center" (click)="handleDelete(p)">
+              <i class="bi bi-trash-fill"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && (!products || products.length === 0)" class="glass-card text-center p-5">
+    <div class="display-1 text-muted mb-3">
+      <i class="bi bi-inbox"></i>
+    </div>
+    <h3 class="h2 fw-bold text-dark">No Products Yet</h3>
+    <p class="text-muted mb-4">Start building your catalog by adding your first product</p>
+    <button class="btn btn-primary-gradient btn-lg">
+      <i class="bi bi-plus-circle"></i>
+      Add Product
+    </button>
+  </div>
+</div>
